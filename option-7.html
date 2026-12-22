@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option 7 · Reel | ACPD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--black:#07080F;--paper:#F6F2EA;--serif:"Instrument Serif",Georgia,serif;--dim:#C9CCDA;--gold-ink:#7A5C22}
+html{scroll-behavior:auto}
+body{background:var(--black);color:#fff;overflow-x:clip}
+em{font-style:italic;color:var(--gold)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.link{color:var(--gold);font-weight:700;text-underline-offset:.25em}
+.btn--line{border:1px solid rgba(255,255,255,.55);color:#fff}.btn--line:hover{background:rgba(255,255,255,.12)}
+/* Film grain: static texture, no motion */
+.grain{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Header */
+.top{position:fixed;z-index:50;inset:0 0 auto;display:flex;align-items:center;gap:2rem;padding:1.1rem clamp(1rem,4vw,3rem);color:#fff;transition:background .4s,padding .4s,box-shadow .4s}
+.top.solid{background:rgba(7,8,15,.78);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);padding-block:.65rem;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.top .brand small{opacity:1;color:var(--gold-soft)}
+.top nav{display:flex;gap:1.7rem;margin-left:auto;font-size:.92rem}
+.top nav a{text-decoration:none;color:#E6E8F2}.top nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:.3em}
+.top .btn{min-height:42px;padding:0 1.15rem;font-size:.9rem}
+@media(max-width:960px){.top nav{display:none}.top .btn{margin-left:auto}}
+@media(max-width:480px){.top .brand span{display:none}}
+
+/* 1. Opening titles */
+.open{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;align-items:end}
+.open__media{position:absolute;inset:0}
+.open__media img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.05)}
+.open .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,15,.6) 0%,rgba(7,8,15,.15) 26%,rgba(7,8,15,.6) 52%,rgba(7,8,15,.97) 100%),radial-gradient(85% 75% at 8% 90%,rgba(7,8,15,.8),transparent 70%)}
+.open .kicker{color:var(--gold-soft);text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.open__copy{position:relative;z-index:2;padding-bottom:clamp(5.5rem,15vh,9.5rem)}
+.open h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.3rem,9.6vw,9.4rem);line-height:.9;letter-spacing:-.025em;margin:1rem 0 1.5rem}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}.ln>span{display:block}
+.lede{max-width:40rem;font-size:clamp(1.05rem,1.4vw,1.25rem);color:#E3E5EE}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.cue{position:absolute;z-index:4;right:clamp(1rem,4vw,3rem);bottom:clamp(5.5rem,15vh,9.5rem);display:flex;flex-direction:column;align-items:center;gap:.8rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);writing-mode:vertical-rl}
+.cue::after{content:"";width:1px;height:64px;background:linear-gradient(var(--gold),transparent)}
+.bar{display:none;position:absolute;left:0;right:0;height:8vh;background:#000;z-index:3}
+.bar--t{top:0;transform-origin:top}.bar--b{bottom:0;transform-origin:bottom}
+.film .bar{display:block}
+@media(max-width:700px){.cue{display:none}}
+
+/* 2. The reel: four scenes. Without motion they stack as full-screen sections */
+.scene{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:#000}
+.scene__media{position:absolute;inset:0}
+.scene__media img{width:100%;height:100%;object-fit:cover}
+.scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(7,8,15,.9) 0%,rgba(7,8,15,.6) 38%,rgba(7,8,15,0) 72%),linear-gradient(0deg,rgba(7,8,15,.75),transparent 45%)}
+.scene__copy{position:relative;z-index:2;width:min(1200px,100% - 2.5rem);margin-inline:auto;padding-bottom:clamp(4.5rem,13vh,8rem)}
+.scene__copy>div{max-width:36rem}
+.scene h3{font-family:var(--serif);font-weight:400;font-size:clamp(2.7rem,6.2vw,5.8rem);line-height:.95;letter-spacing:-.02em;margin:1rem 0 1.3rem}
+.scene .body{color:#E3E5EE;font-size:clamp(1.02rem,1.3vw,1.18rem);margin-bottom:1.6rem}
+.chapters{display:none}
+.film .reel__stage{height:100vh;position:relative;overflow:hidden}
+.film .scene{position:absolute;inset:0;min-height:0}
+.film .chapters{display:block;position:absolute;z-index:5;right:clamp(1rem,4vw,3rem);top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;font-size:.85rem}
+.chapters li{display:flex;align-items:center;justify-content:flex-end;gap:.8rem;padding:.45rem 0;color:rgba(255,255,255,.55);transition:color .3s}
+.chapters li::after{content:"";width:22px;height:1px;background:currentColor;transition:width .5s var(--ease),background .3s}
+.chapters li.on{color:#fff}.chapters li.on::after{width:56px;background:var(--gold)}
+@media(max-width:960px){.film .chapters{display:none}}
+@media(max-width:700px){.scene::after{background:linear-gradient(0deg,rgba(7,8,15,.96) 12%,rgba(7,8,15,.55) 58%,rgba(7,8,15,.15))}}
+
+/* 3. Right now: the figures */
+.count{position:relative;padding:clamp(6rem,16vh,10rem) 0;overflow:hidden}
+.count__bg{position:absolute;inset:-12% 0;opacity:.18}
+.count__bg img{width:100%;height:100%;object-fit:cover;filter:sepia(.35) saturate(.8)}
+.count::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--black),rgba(7,8,15,.4) 30%,rgba(7,8,15,.4) 70%,var(--black))}
+.count .wrap{position:relative;z-index:2}
+.count h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:-.02em;margin:.9rem 0 3.5rem}
+.figs{list-style:none;margin:0 0 3rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.2)}
+.figs li{padding:2rem 2rem 0 0}
+.figs li+li{border-left:1px solid rgba(255,255,255,.2);padding-left:2rem}
+.figs b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(4rem,10vw,9rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs li:first-child b{color:var(--gold)}
+.figs span{display:block;color:var(--dim);margin-top:.7rem;max-width:16rem}
+@media(max-width:760px){.figs{grid-template-columns:1fr}.figs li,.figs li+li{border-left:0;padding:1.6rem 0;border-bottom:1px solid rgba(255,255,255,.2)}}
+
+/* 4. Divisions film strip: lights come up */
+.strip{background:var(--paper);color:var(--ink);padding:clamp(5rem,12vh,8rem) 0}
+.strip__head{display:flex;align-items:end;justify-content:space-between;gap:1.5rem 3rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.strip .kicker{color:var(--gold-ink)}
+.strip h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:-.02em;margin-top:.8rem}
+.strip h2 em{color:var(--gold-ink)}
+.strip .link{color:var(--navy)}
+.strip__track{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.2rem;width:min(1200px,100% - 2.5rem);margin-inline:auto}
+.frame{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;padding:1.7rem;border-radius:18px;overflow:hidden;background:#111;color:#fff;text-decoration:none}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,8,15,.94) 18%,rgba(7,8,15,.4) 60%,rgba(7,8,15,.12))}
+.frame>:not(img){position:relative;z-index:1}
+.frame .no{font-family:var(--serif);font-size:1.5rem;color:var(--gold);margin-bottom:auto}
+.frame h3{font-size:1.5rem;margin:0 0 .55rem;letter-spacing:-.015em}
+.frame p{color:#E3E5EE;font-size:.98rem}
+.frame:hover img{transform:scale(1.05)}
+.frame--gold{background:var(--gold);color:var(--navy-deep)}
+.frame--gold::after{display:none}.frame--gold p{color:var(--navy-deep)}.frame--gold .no{color:var(--navy-deep)}
+.frame--gold h3{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,3.4vw,3.2rem);line-height:1}
+.frame--gold .go{margin-top:1.2rem;font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+.film-wide .strip{height:100vh;padding:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.film-wide .strip__track{display:flex;width:max-content;margin:0;padding-inline:max(1.25rem,(100vw - 1200px) / 2);gap:1.4rem}
+.film-wide .frame{flex:none;width:clamp(320px,29vw,430px);height:min(58vh,540px);min-height:0}
+.film-wide .frame img{width:118%;left:-9%;max-width:none}
+
+/* 5. Start here: end credits */
+.start{background:var(--navy-deep);padding:clamp(6rem,14vh,9rem) 0}
+.start h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:-.02em;margin:.9rem 0 3rem}
+.tasks{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.18)}
+.tasks a{display:grid;grid-template-columns:3.5rem 1fr auto;align-items:center;gap:1.5rem;padding:1.8rem 0;border-bottom:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none}
+.tasks .n{font-family:var(--serif);font-size:1.35rem;color:var(--gold)}
+.tasks b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.015em;transition:transform .5s var(--ease)}
+.tasks small{display:block;margin-top:.45rem;font-size:1rem;color:var(--dim)}
+.tasks .arr{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:1.3rem;transition:background .3s,color .3s,border-color .3s,transform .5s var(--ease)}
+.tasks a:hover b,.tasks a:focus-visible b{transform:translateX(10px)}
+.tasks a:hover .arr,.tasks a:focus-visible .arr{background:var(--gold);border-color:var(--gold);color:var(--navy-deep);transform:rotate(-45deg)}
+.calls{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin-top:2.5rem;color:var(--dim)}
+.calls a{color:#fff;font-weight:700}
+@media(max-width:600px){.tasks a{grid-template-columns:2.2rem 1fr;gap:1rem}.tasks .arr{display:none}}
+
+/* 6. End card */
+.endcard{position:relative;height:92vh;min-height:520px;overflow:hidden;display:grid;place-items:center;text-align:center}
+.endcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.endcard::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,rgba(7,8,15,.45),rgba(7,8,15,.82))}
+.endcard>div{position:relative;z-index:1}
+.endcard .big{font-family:var(--serif);font-size:clamp(4rem,13vw,12.5rem);line-height:.88;letter-spacing:-.03em;margin-top:1rem}
+
+/* Footer */
+.end{background:var(--black);padding:4rem 0 7rem;color:var(--dim);font-size:.95rem}
+.end .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
+.end .id{display:flex;gap:1rem;align-items:flex-start}.end .id img{width:52px;height:52px}
+.end b{color:#fff}.end h2{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.end ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}.end a{color:#E6E8F2}
+.end .legal{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem}
+@media(max-width:800px){.end .cols{grid-template-columns:1fr}}
+</style>
+<script>if(/shot/.test(location.search))document.addEventListener("DOMContentLoaded",function(){var c=document.querySelector('.cx');if(c)c.remove()})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#"><img src="assets/images/acpd-badge-160.png" alt=""><span>Alameda County<small>Probation Department</small></span></a>
+  <nav aria-label="Main"><a href="#divisions">Divisions</a><a href="#start">Locations</a><a href="https://www.jobapscloud.com/alameda/">Careers</a><a href="#contact">Contact</a><a href="#">Language</a></nav>
+  <a class="btn btn--gold" href="#start">Find my officer</a>
+</header>
+
+<main id="main">
+  <section class="open" aria-labelledby="open-h">
+    <div class="open__media"><img src="assets/images/community/community-fair.webp" alt="" fetchpriority="high"></div>
+    <div class="shade"></div>
+    <div class="bar bar--t" aria-hidden="true"></div><div class="bar bar--b" aria-hidden="true"></div>
+    <div class="open__copy wrap">
+      <p class="kicker">Alameda County Probation Department</p>
+      <h1 id="open-h"><span class="ln"><span>Making Impact,</span></span><span class="ln"><span><em>Lifting Others.</em></span></span></h1>
+      <p class="lede">We supervise and support adults and young people across Alameda County, and work alongside families, victims and community partners.</p>
+      <div class="ctas"><a class="btn btn--gold" href="#start">Find what you need</a><a class="btn btn--line" href="#story">See our work <span aria-hidden="true">&darr;</span></a></div>
+    </div>
+    <p class="cue" aria-hidden="true">Scroll</p>
+  </section>
+
+  <section id="story" class="reel" aria-labelledby="story-h">
+    <h2 id="story-h" class="sr">Who we serve</h2>
+    <div class="reel__stage">
+      <article class="scene" aria-labelledby="s1-h">
+        <div class="scene__media"><img src="assets/images/community/youth-mentor.webp" alt=""></div>
+        <div class="scene__copy"><div>
+          <p class="kicker">01 &middot; Young people</p>
+          <h3 id="s1-h">Helping young people <em>find their way.</em></h3>
+          <p class="body">We work with youth and families through diversion, supervision, placement and no-cost community programs.</p>
+          <a class="btn btn--line" href="#">Youth and family services</a>
+        </div></div>
+      </article>
+      <article class="scene" aria-labelledby="s2-h">
+        <div class="scene__media"><img src="assets/images/community/job-training.webp" alt=""></div>
+        <div class="scene__copy"><div>
+          <p class="kicker">02 &middot; Adults</p>
+          <h3 id="s2-h">Support for <em>a fresh start.</em></h3>
+          <p class="body">We supervise adults on probation and in diversion programs, and support people returning home from jail or prison.</p>
+          <a class="btn btn--line" href="#">Adult services</a>
+        </div></div>
+      </article>
+      <article class="scene" aria-labelledby="s3-h">
+        <div class="scene__media"><img src="assets/images/community/mother-son.webp" alt=""></div>
+        <div class="scene__copy"><div>
+          <p class="kicker">03 &middot; Families and victims</p>
+          <h3 id="s3-h">Standing with <em>families and victims.</em></h3>
+          <p class="body">Find your loved one&rsquo;s officer, Juvenile Hall visiting hours, and how restitution is paid through Alameda County Central Collections.</p>
+          <a class="btn btn--line" href="#">Help for families and victims</a>
+        </div></div>
+      </article>
+      <article class="scene" aria-labelledby="s4-h">
+        <div class="scene__media"><img src="assets/images/community/volunteers.webp" alt=""></div>
+        <div class="scene__copy"><div>
+          <p class="kicker">04 &middot; Community</p>
+          <h3 id="s4-h">Stronger <em>together.</em></h3>
+          <p class="body">We work alongside community partners across Alameda County to connect people with resources.</p>
+          <a class="btn btn--line" href="#">Find resources</a>
+        </div></div>
+      </article>
+      <ol class="chapters" aria-hidden="true"><li class="on">Young people</li><li>Adults</li><li>Families and victims</li><li>Community</li></ol>
+    </div>
+  </section>
+
+  <section class="count" aria-labelledby="count-h">
+    <div class="count__bg" aria-hidden="true"><img src="assets/images/community/family-lake-merritt.webp" alt=""></div>
+    <div class="wrap">
+      <p class="kicker">Right now</p>
+      <h2 id="count-h">The people we serve</h2>
+      <p class="sr">Right now we supervise 5,111 adults and 441 young people across Alameda County, and 90 young people are in our facilities.</p>
+      <ol class="figs" aria-hidden="true">
+        <li><b data-n="5111">5,111</b><span>adults supervised across Alameda County</span></li>
+        <li><b data-n="441">441</b><span>young people supervised</span></li>
+        <li><b data-n="90">90</b><span>young people in our facilities</span></li>
+      </ol>
+      <a class="link" href="#">Research, data and evaluation</a>
+    </div>
+  </section>
+
+  <section id="divisions" class="strip" aria-labelledby="div-h">
+    <div class="strip__head wrap">
+      <div><p class="kicker">What we do</p><h2 id="div-h">Six divisions, <em>one department.</em></h2></div>
+      <a class="link" href="#">See all divisions</a>
+    </div>
+    <div class="strip__track">
+      <a class="frame" href="#"><img src="assets/images/community/adult-services-768.webp" alt=""><span class="no">01</span><h3>Adult Field Services</h3><p>Supervises adults on probation and people in diversion programs, including specialized caseloads.</p></a>
+      <a class="frame" href="#"><img src="assets/images/community/youth-mural-768.webp" alt=""><span class="no">02</span><h3>Juvenile Facilities</h3><p>Operates Juvenile Hall, a 24-hour secure facility in San Leandro with school, health care and programs on site.</p></a>
+      <a class="frame" href="#"><img src="assets/images/community/garden-volunteer.webp" alt=""><span class="no">03</span><h3>Positive Youth Development</h3><p>Works with youth and families through diversion, supervision, placement and no-cost community programs.</p></a>
+      <a class="frame" href="#"><img src="assets/images/community/office-lobby-768.webp" alt=""><span class="no">04</span><h3>Adult Court Services and Reentry</h3><p>Investigations, pretrial services and court officers, plus support for people returning from jail or prison.</p></a>
+      <a class="frame" href="#"><img src="assets/images/community/team-collaboration-768.webp" alt=""><span class="no">05</span><h3>Standards and Innovation</h3><p>Keeps policy and practice in line with the law and reviews complaints about staff.</p></a>
+      <a class="frame" href="#"><img src="assets/images/community/data-team-768.webp" alt=""><span class="no">06</span><h3>Administration Services</h3><p>Supports staff, budget and operations, including Research and Evaluation and Human Resources.</p></a>
+      <a class="frame frame--gold" href="https://www.jobapscloud.com/alameda/"><span class="no">Join us</span><h3>Build a career that lifts others.</h3><span class="go">See open positions</span></a>
+    </div>
+  </section>
+
+  <section id="start" class="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <p class="kicker">Start here</p>
+      <h2 id="start-h">What do you <em>need today?</em></h2>
+      <ul class="tasks">
+        <li><a href="#"><span class="n">01</span><span><b>Find my probation officer</b><small>Every office and phone line, for adults and young people</small></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="#"><span class="n">02</span><span><b>Office locations</b><small>Main office: 1111 Jackson Street, Oakland</small></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="#divisions"><span class="n">03</span><span><b>What each division does</b><small>Six divisions, one department</small></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="https://www.jobapscloud.com/alameda/"><span class="n">04</span><span><b>Careers</b><small>See open positions with Alameda County</small></span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+      <p class="calls">Call us: <span>Adult probation <a href="tel:+15102687050">510-268-7050</a></span><span>Youth probation <a href="tel:+15106674488">510-667-4488</a></span><span>Juvenile Hall <a href="tel:+15106674999">510-667-4999</a></span></p>
+    </div>
+  </section>
+
+  <section class="endcard" aria-label="Closing">
+    <img src="assets/images/community/family-lake-merritt.webp" alt="">
+    <div><p class="kicker">Alameda County Probation Department</p><p class="big" aria-hidden="true">Making Impact,<br><em>Lifting Others.</em></p></div>
+  </section>
+</main>
+
+<footer id="contact" class="end">
+  <div class="wrap">
+    <div class="cols">
+      <div class="id"><img src="assets/images/acpd-badge-160.png" alt=""><div><b>Alameda County Probation Department</b><p>1111 Jackson Street, Oakland</p></div></div>
+      <div><h2>Call us</h2><ul><li><a href="tel:+15102687050">Adult probation &middot; 510-268-7050</a></li><li><a href="tel:+15106674488">Youth probation &middot; 510-667-4488</a></li><li><a href="tel:+15106674999">Juvenile Hall &middot; 510-667-4999</a></li></ul></div>
+      <div><h2>Quick links</h2><ul><li><a href="#">Contact us</a></li><li><a href="https://www.jobapscloud.com/alameda/">Careers</a></li><li><a href="#">Accessibility</a></li><li><a href="https://www.instagram.com/acprobation">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal"><span>&copy; 2026 County of Alameda</span><span><a href="#">Language</a> &middot; <a href="#">Privacy</a> &middot; <a href="#">Site map</a></span></div>
+  </div>
+</footer>
+
+<nav class="cx" aria-label="Compare options"><span style="padding:.5rem .9rem;color:#F3E7CC;font-weight:700;white-space:nowrap">Draft concepts &middot; not the official ACPD site</span><a href="options.html">Overview</a><a href="https://probation.acgov.org/index.page" target="_blank" rel="noopener">Live site</a><a href="shots/original.png">Option 1 · Skyline</a><a href="hero-1.html">Option 2 · Horizon</a><a href="hero-2.html">Option 3 · Arches</a><a href="hero-3.html">Option 4 · Immersion</a><a href="hero-4.html">Option 5 · Emblem</a><a href="option-6.html">Option 6 · Ask ACPD</a><a href="option-7.html" aria-current="page">Option 7 · Reel</a></nav>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  var top = document.querySelector('.top');
+  function solid() { top.classList.toggle('solid', scrollY > 60); }
+  addEventListener('scroll', solid, { passive: true }); solid();
+
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var root = document.documentElement;
+  var mm = gsap.matchMedia();
+
+  function jumpTo(st, p) { scrollTo(0, Math.round(st.start + (st.end - st.start) * Math.min(1, Math.max(0, p)))); }
+
+  // Everything cinematic only runs when the visitor has not asked for reduced motion.
+  mm.add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 960px)' }, function (ctx) {
+    if (!ctx.conditions.motion || /shot/.test(location.search)) return;
+    var wide = ctx.conditions.wide;
+    root.classList.add('film'); if (wide) root.classList.add('film-wide');
+
+    // 1. Opening titles: curtains part into a letterbox (one pass, about 3 seconds)
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.bar', { height: '50.5vh', duration: 1.5, ease: 'power4.inOut' }, 0)
+      .from('.open__media img', { scale: 1.22, duration: 3, ease: 'power2.out' }, 0)
+      .from('.open .kicker', { autoAlpha: 0, y: 14, duration: .8 }, .8)
+      .from('.open h1 .ln > span', { yPercent: 110, duration: 1.2, stagger: .15 }, .9)
+      .from('.open .lede, .open .ctas', { autoAlpha: 0, y: 22, duration: .9, stagger: .12 }, 1.4)
+      .from('.cue', { autoAlpha: 0, duration: .6 }, 2.1);
+
+    // Scrolling away: the letterbox opens fully, the camera drifts and the titles lift off
+    gsap.timeline({ scrollTrigger: { trigger: '.open', start: 'top top', end: 'bottom top', scrub: true } })
+      .to('.bar', { scaleY: 0, ease: 'none' }, 0)
+      .to('.open__media', { scale: 1.12, yPercent: 10, ease: 'none' }, 0)
+      .to('.open__copy', { yPercent: -25, autoAlpha: 0, ease: 'none' }, 0);
+
+    // 2. The reel: pinned, each scene wipes up over the last while the previous one recedes
+    var scenes = gsap.utils.toArray('.scene'), chapters = gsap.utils.toArray('.chapters li'), at = [0];
+    gsap.set(scenes.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
+    var reel = gsap.timeline({
+      defaults: { ease: 'none' },
+      onUpdate: function () {
+        var t = reel.time(), on = 0;
+        at.forEach(function (a, i) { if (t >= a - .4) on = i; });
+        chapters.forEach(function (c, i) { c.classList.toggle('on', i === on); });
+      },
+      scrollTrigger: {
+        trigger: '.reel__stage', start: 'top top', pin: true, scrub: 1,
+        end: function () { return '+=' + innerHeight * scenes.length * 1.3; }
+      }
+    });
+    reel.fromTo(scenes[0].querySelector('img'), { scale: 1.12 }, { scale: 1, duration: .8 }, 0);
+    scenes.forEach(function (s, i) {
+      if (!i) return;
+      var prev = scenes[i - 1], t = reel.duration() + .7; // each scene holds before the next wipe
+      at.push(t + .6);
+      reel.to(prev.querySelector('.scene__copy'), { autoAlpha: 0, y: -70, duration: .45 }, t)
+          .to(prev.querySelector('.scene__media'), { scale: .9, autoAlpha: .35, duration: 1 }, t)
+          .to(s, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, t)
+          .fromTo(s.querySelector('img'), { scale: 1.3, yPercent: 8 }, { scale: 1.04, yPercent: 0, duration: 1.2 }, t)
+          .from(s.querySelectorAll('.scene__copy > div > *'), { autoAlpha: 0, y: 50, stagger: .08, duration: .45 }, t + .55);
+    });
+    reel.to({}, { duration: .8 });
+    // Keyboard: tabbing into a scene scrolls the reel to it
+    scenes.forEach(function (s, i) {
+      s.addEventListener('focusin', function () { jumpTo(reel.scrollTrigger, (at[i] + .2) / reel.duration()); reel.progress((at[i] + .2) / reel.duration()); });
+    });
+
+    // 3. Figures count up once, then stay put
+    gsap.fromTo('.count__bg', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.count', scrub: true } });
+    gsap.utils.toArray('.figs li').forEach(function (li, i) {
+      var b = li.querySelector('b'), n = +b.dataset.n, o = { v: 0 };
+      b.textContent = '0';
+      gsap.timeline({ scrollTrigger: { trigger: '.figs', start: 'top 80%', once: true }, delay: i * .2 })
+        .from(li, { autoAlpha: 0, y: 40, duration: .9, ease: 'power3.out' }, 0)
+        .to(o, { v: n, duration: 1.8, ease: 'power2.out', onUpdate: function () { b.textContent = Math.round(o.v).toLocaleString('en-US'); } }, 0);
+    });
+
+    // 4. Divisions: a horizontal film strip on wide screens, a gentle reveal on small ones
+    var frames = gsap.utils.toArray('.frame');
+    if (wide) {
+      var track = document.querySelector('.strip__track');
+      var dist = function () { return Math.max(0, track.scrollWidth - innerWidth); };
+      var strip = gsap.to(track, { x: function () { return -dist(); }, ease: 'none',
+        scrollTrigger: { trigger: '.strip', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true } });
+      frames.forEach(function (f) {
+        var img = f.querySelector('img');
+        if (img) gsap.fromTo(img, { xPercent: -7 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: f, containerAnimation: strip, start: 'left right', end: 'right left', scrub: true } });
+        f.addEventListener('focusin', function () {
+          var x = f.offsetLeft - (innerWidth - f.offsetWidth) / 2;
+          jumpTo(strip.scrollTrigger, dist() ? x / dist() : 0); strip.progress(dist() ? Math.min(1, Math.max(0, x / dist())) : 0);
+        });
+      });
+    } else {
+      gsap.set(frames, { autoAlpha: 0, y: 50 });
+      ScrollTrigger.batch(frames, { start: 'top 88%', once: true, onEnter: function (b) { gsap.to(b, { autoAlpha: 1, y: 0, stagger: .1, duration: .8, ease: 'power3.out' }); } });
+    }
+
+    // 5. End credits roll in
+    var rows = gsap.utils.toArray('.tasks li');
+    gsap.set(rows, { autoAlpha: 0, y: 40 });
+    ScrollTrigger.batch(rows, { start: 'top 90%', once: true, onEnter: function (b) { gsap.to(b, { autoAlpha: 1, y: 0, stagger: .1, duration: .9, ease: 'power3.out' }); } });
+
+    // 6. End card: the camera pulls back as the line settles
+    gsap.timeline({ scrollTrigger: { trigger: '.endcard', start: 'top bottom', end: 'bottom bottom', scrub: true } })
+      .fromTo('.endcard img', { scale: 1.25 }, { scale: 1, ease: 'none' }, 0)
+      .from('.endcard .big', { yPercent: 30, autoAlpha: 0, ease: 'none' }, 0);
+
+    return function () { root.classList.remove('film', 'film-wide'); };
+  });
+
+  if (document.fonts) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  addEventListener('load', function () { ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>
