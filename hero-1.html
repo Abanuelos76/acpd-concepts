@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option 2 · Horizon | ACPD</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.gn .wrap{height:76px}
+.gn .brand{gap:.85rem;font-size:1.12rem;letter-spacing:-.01em;color:var(--navy)}
+.gn .brand img{width:52px;height:52px;filter:drop-shadow(0 4px 10px rgba(19,29,71,.22))}
+.gn .brand small{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:1;color:#7A5C1F;margin-bottom:.15rem}
+.label{background:var(--navy-deep);color:#fff;padding:1rem 0;position:relative;z-index:5}
+.label .wrap{display:flex;gap:1rem;align-items:baseline;flex-wrap:wrap}
+.label b{color:var(--gold);font-size:1.05rem}.label span{opacity:.8;font-size:.95rem}
+h1{font-size:clamp(2.5rem,5.6vw,4.8rem);letter-spacing:-.04em;line-height:1.02}
+.lede{max-width:44ch;font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--muted);margin:1.1rem 0 0}
+.acts{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn--ghost{color:var(--navy)}
+.county{display:block;width:100%;color:var(--navy);pointer-events:none}
+
+/* 1 Horizon */
+.o1{text-align:center;padding-top:clamp(2.5rem,6vw,4.5rem)}
+.o1 h1{color:var(--navy)}.o1 .lede{margin-inline:auto}.o1 .acts{justify-content:center}
+.o1{padding-bottom:clamp(3rem,6vw,4.5rem)}
+.o1 .pano{margin:clamp(2.5rem,5vw,3.5rem) 12px 0;border-radius:var(--r);overflow:hidden;height:clamp(240px,28vw,400px);position:relative}
+.o1 .pano img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.o1 .pano::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--gold)}
+.o1 .help{position:relative;margin-top:clamp(-120px,-9vw,-80px);background:#fff;border-radius:24px;padding:clamp(1.25rem,3vw,2rem);box-shadow:0 30px 60px -30px rgba(19,29,71,.45),0 0 0 1px rgba(19,29,71,.06);text-align:left;max-width:1040px;margin-inline:auto}
+.o1 .hs label{display:block;font-weight:800;font-size:clamp(1.2rem,2vw,1.5rem);color:var(--navy);letter-spacing:-.01em;margin-bottom:.75rem}
+.o1 .hs__row{display:flex;gap:.6rem}
+.o1 .hs button{font:inherit;font-weight:800;border:0;padding-inline:1.6rem;cursor:pointer}
+.o1 .hs input{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:.85rem 1.1rem;border:1.5px solid #c9cddb;border-radius:999px;color:var(--navy)}
+.o1 .hs input:focus{outline:3px solid var(--gold);outline-offset:2px;border-color:var(--navy)}
+.o1 .tasks{list-style:none;margin:1.25rem 0 0;padding:1.25rem 0 0;border-top:1px solid #e4e6ee;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.o1 .tasks a{display:flex;gap:.8rem;align-items:center;padding:.75rem;border-radius:16px;text-decoration:none;color:var(--muted);font-size:.9rem;line-height:1.35}
+.o1 .tasks a:hover{background:var(--mist)}
+.o1 .tasks b{display:block;color:var(--navy);font-size:1.02rem;margin-bottom:.15rem}
+.o1 .tasks svg{flex:none;width:50px;height:50px;padding:12px;border-radius:50%;background:#fff;fill:none;stroke:var(--navy);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;box-shadow:inset 0 0 0 2px var(--gold),0 6px 14px -8px rgba(19,29,71,.5)}
+@media (max-width:860px){.o1 .tasks{grid-template-columns:1fr 1fr}.o1 .help{margin-top:-60px}}
+@media (max-width:520px){.o1 .tasks{grid-template-columns:1fr}.o1 .hs__row{flex-direction:column}}
+
+/* 2 Split */
+.o2{position:relative;padding:clamp(2rem,5vw,3.5rem) 0 0;overflow:hidden}
+.o2 .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,4vw,4rem);align-items:center;position:relative;z-index:1}
+.o2 h1{color:var(--navy)}
+.o2 .collage{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(340px,34vw,480px)}
+.o2 .collage img{width:100%;height:100%;object-fit:cover;border-radius:24px}
+.o2 .collage img:first-child{grid-row:1/3}
+.o2 .county{height:clamp(80px,9vw,130px);margin-top:clamp(1.5rem,3vw,2.5rem)}
+.o2 .county .hills{opacity:0}.o2 .county .city,.o2 .county .wind{opacity:1}.o2 .county .wind--back{opacity:.45}.o2 .county .city{opacity:.92}.o2 .county .wire{fill:none;stroke:currentColor;stroke-width:2.5}
+.o2 .band{background:var(--navy);color:#fff;margin-top:-2px;padding:1.6rem 0}
+.o2 .band .wrap{display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:center}
+.o2 .band span{opacity:.8;font-size:.92rem;display:block}.o2 .band a{color:#fff;font-weight:800;font-size:1.25rem;text-decoration:none}
+.o2 .band strong{color:var(--gold);font-size:1.1rem}
+
+/* 3 Cutout */
+.o3{padding:clamp(1rem,2vw,1.5rem) 12px clamp(3rem,6vw,4rem)}
+.o3 .card{position:relative;border-radius:var(--r);overflow:hidden;min-height:clamp(480px,46vw,620px);display:flex;align-items:center;isolation:isolate;color:#fff}
+.o3 .card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 35%;z-index:-2}
+.o3 .card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,18,48,.88) 0%,rgba(11,18,48,.6) 42%,rgba(11,18,48,0) 75%)}
+.o3 .copy{padding:clamp(2.5rem,4vw,3.5rem) clamp(1.5rem,6vw,5rem) clamp(6.5rem,11vw,10rem);margin:0}.o3 h1{font-size:clamp(2.4rem,5vw,4.4rem)}
+.o3 .lede{color:rgba(255,255,255,.88)}.o3 .btn--ghost{color:#fff;border-color:#fff}
+.o3 .county{position:absolute;left:0;right:0;bottom:-1px;height:clamp(90px,12vw,170px);color:#fff}
+.o3 .county .hills,.o3 .county .city,.o3 .county .wind{opacity:1}.o3 .county .wind--back{opacity:.85}.o3 .county .wire{fill:none;stroke:#fff;stroke-width:3}
+@media (max-width:860px){.o2 .grid{grid-template-columns:1fr}.o2 .collage{height:340px}.o3 .card::before{background:linear-gradient(0deg,rgba(11,18,48,.9),rgba(11,18,48,.55))}}
+</style></head>
+<body>
+<header class="gn"><div class="wrap">
+ <a class="brand" href="#"><img src="assets/images/acpd-badge-160.png" alt=""><span><small>Alameda County</small>Probation Department</span></a>
+ <nav aria-label="Main"><a href="#">Get help</a><a href="#">Divisions</a><a href="#">Locations</a><a href="#">Careers</a><a href="#">About</a></nav>
+ <a class="lang" href="#">Language</a>
+</div></header>
+<main><section class="o1"><div class="wrap"><h1>Making Impact,<br>Lifting Others</h1><p class="lede">We empower individuals, strengthen communities and advance justice through prevention, intervention and healing-centered services.</p><div class="acts"><a class="btn btn--gold" href="#">Find my probation officer</a><a class="btn btn--ghost" href="#">Get help</a></div></div>
+ <div class="pano"><img src="assets/images/community/community-fair.webp" alt=""></div>
+ <div class="wrap"><div class="help">
+  <form class="hs" role="search" action="#"><label for="q1">How can we help you today?</label><div class="hs__row"><input id="q1" type="search" placeholder="Search services, offices, forms…"><button class="btn btn--gold" type="submit">Search</button></div></form>
+  <ul class="tasks">
+   <li><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span><b>Find my officer</b>Look up who supervises you</span></a></li>
+   <li><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Office locations</b>Addresses, hours and phone</span></a></li>
+   <li><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></svg><span><b>Our divisions</b>What each division does</span></a></li>
+   <li><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span><b>Careers</b>Join our team</span></a></li>
+  </ul>
+ </div></div>
+</section>
+
+</main>
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll("svg.county").forEach(s=>s.pauseAnimations())}</script>
+<nav class="cx" aria-label="Compare options"><span style="padding:.5rem .9rem;color:#F3E7CC;font-weight:700;white-space:nowrap">Draft concepts &middot; not the official ACPD site</span><a href="options.html">Overview</a><a href="https://probation.acgov.org/index.page" target="_blank" rel="noopener">Live site</a><a href="shots/original.png">Option 1 · Skyline</a><a href="hero-1.html" aria-current="page">Option 2 · Horizon</a><a href="hero-2.html">Option 3 · Arches</a><a href="hero-3.html">Option 4 · Immersion</a><a href="hero-4.html">Option 5 · Emblem</a><a href="option-6.html">Option 6 · Ask ACPD</a></nav>
+<script>if(/shot/.test(location.search))document.querySelector('.cx').remove()</script>
+</body></html>

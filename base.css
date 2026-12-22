@@ -1,0 +1,41 @@
+@font-face{font-family:"Public Sans";src:url(assets/fonts/public-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--navy:#131D47;--navy-deep:#0B1230;--navy-2:#1E2A5E;--gold:#D9B46E;--gold-soft:#F3E7CC;--ink:#14182B;--muted:#4A5170;--line:rgba(19,29,71,.12);--mist:#F4F5F9;--r:28px;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.55 "Public Sans",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+h1,h2,h3{margin:0;font-weight:800;text-wrap:balance;letter-spacing:-.025em;line-height:1.05}
+h2{font-size:clamp(2rem,4.2vw,3.5rem)}p{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:99;background:#fff;padding:.6rem 1rem}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+/* Concept switcher (review aid, not part of the design) */
+.cx{position:fixed;z-index:60;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(20,24,43,.82);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:.875rem;max-width:calc(100vw - 24px);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.cx a{color:#fff;text-decoration:none;padding:.5rem .9rem;border-radius:999px;white-space:nowrap}
+.cx a[aria-current]{background:#fff;color:var(--ink);font-weight:700}
+/* Shared global nav: translucent Apple-style bar */
+.gn{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line)}
+.gn--dark{background:rgba(11,18,48,.72);color:#fff;border-color:rgba(255,255,255,.1)}
+.gn .wrap{display:flex;align-items:center;gap:2rem;height:64px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:700;line-height:1.1;font-size:.95rem}
+.brand img{width:38px;height:38px}.brand small{display:block;font-weight:400;opacity:.75;font-size:.8rem}
+.gn nav{display:flex;gap:1.6rem;margin-left:auto;font-size:.9rem}
+.gn nav a{text-decoration:none;opacity:.85}.gn nav a:hover{opacity:1}
+.gn .lang{font-size:.85rem;padding:.4rem .9rem;border:1px solid currentColor;border-radius:999px;text-decoration:none;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn--gold{background:var(--gold);color:var(--navy-deep)}.btn--gold:hover{background:#E4C485}
+.btn--navy{background:var(--navy);color:#fff}.btn--navy:hover{background:var(--navy-2)}
+.btn--ghost{border:1.5px solid currentColor}
+.more{font-weight:700;text-decoration:none;color:var(--navy)}.more::after{content:" \203A";}
+.more:hover{text-decoration:underline}
+.ph{position:relative}.ph::after{content:"Placeholder photo";position:absolute;right:10px;bottom:10px;font-size:.68rem;letter-spacing:.02em;padding:.2rem .5rem;border-radius:999px;background:rgba(0,0,0,.45);color:#fff}
+.foot{background:var(--navy-deep);color:#C9CFE6;padding:3.5rem 0 6rem;font-size:.9rem}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between}
+.foot a{color:#fff}
+.reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+ .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+ .js .reveal.in{opacity:1;transform:none}}
+@media (max-width:860px){.gn nav{display:none}.gn .wrap{gap:1rem}.gn .lang{margin-left:auto}}
+
+.promise{margin-top:1.6rem;font-weight:700;font-size:1.05rem;color:#7A5E22;letter-spacing:.005em}
