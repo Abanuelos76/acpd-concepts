@@ -28,12 +28,16 @@ body{background:var(--paper)}
  radial-gradient(60% 50% at 50% 0%,rgba(30,42,94,.8),transparent 70%);filter:blur(30px)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero .wrap{max-width:900px;text-align:center}
-/* Faint community photography: edges only, fades out behind the text */
-.mosaic{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;padding:12px;opacity:.3;
- -webkit-mask-image:radial-gradient(ellipse 52% 72% at 50% 46%,transparent 45%,rgba(0,0,0,.55) 75%,#000 100%);mask-image:radial-gradient(ellipse 52% 72% at 50% 46%,transparent 45%,rgba(0,0,0,.55) 75%,#000 100%)}
-.mosaic img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:18px;filter:saturate(.7) sepia(.2)}
-.mosaic img:nth-child(1),.mosaic img:nth-child(6){grid-row:span 2}.hero .veil{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(7,11,31,.55),rgba(7,11,31,.15) 40%,rgba(7,11,31,.6))}
-@media (max-width:960px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));opacity:.24;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 50%,transparent 40%,#000 100%);mask-image:radial-gradient(ellipse 70% 55% at 50% 50%,transparent 40%,#000 100%)}.mosaic img:nth-child(n){grid-row:auto}.mosaic img:nth-child(n+7){display:none}}
+/* Community photography fills the hero; a dark glow behind the copy keeps text readable */
+.mosaic{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;padding:10px;opacity:.72;
+ -webkit-mask-image:radial-gradient(ellipse 46% 60% at 50% 46%,rgba(0,0,0,.4) 30%,#000 85%);mask-image:radial-gradient(ellipse 46% 60% at 50% 46%,rgba(0,0,0,.4) 30%,#000 85%)}
+.mosaic img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:18px;filter:saturate(.9) sepia(.12)}
+.mosaic img:nth-child(1),.mosaic img:nth-child(6){grid-row:span 2}.hero .veil{position:absolute;inset:0;z-index:-2;pointer-events:none;background:
+ radial-gradient(ellipse 40% 50% at 50% 44%,rgba(7,11,31,.82),rgba(7,11,31,.55) 60%,transparent 100%),
+ linear-gradient(180deg,rgba(7,11,31,.6),rgba(7,11,31,.2) 35%,rgba(7,11,31,.35) 70%,rgba(7,11,31,.75))}
+.hero h1,.hero .lede{text-shadow:0 2px 24px rgba(7,11,31,.85),0 1px 3px rgba(7,11,31,.6)}
+@media (max-width:960px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));opacity:.6;-webkit-mask-image:none;mask-image:none}.mosaic img:nth-child(n){grid-row:auto}.mosaic img:nth-child(n+7){display:none}
+ .hero .veil{background:radial-gradient(ellipse 80% 45% at 50% 40%,rgba(7,11,31,.85),rgba(7,11,31,.6) 70%,rgba(7,11,31,.45)),linear-gradient(180deg,rgba(7,11,31,.5),transparent 30%,rgba(7,11,31,.7))}}
 @media (prefers-reduced-motion:no-preference){.mosaic{animation:fadein 2.4s ease both .2s}}
 @keyframes fadein{from{opacity:0}}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,8.4vw,6rem);line-height:.98;letter-spacing:-.02em}
